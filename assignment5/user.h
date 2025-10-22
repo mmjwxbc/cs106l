@@ -19,7 +19,17 @@ public:
    * STUDENT TODO:
    * Your custom operators and special member functions will go here!
    */
+  friend std::ostream& operator<<(std::ostream& os, const User& user);
 
+  ~User() {
+      delete[] _friends;
+  }
+  User(const User& User);
+  User& operator=(const User& User);
+  User(User&& User) = delete;
+  User& operator=(User&& User) = delete;
+  User& operator+=(User& other);
+  bool operator<(const User& user) const;
 private:
   std::string _name;
   std::string* _friends;

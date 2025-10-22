@@ -63,3 +63,49 @@ void User::set_friend(size_t index, const std::string& name)
  * STUDENT TODO:
  * The definitions for your custom operators and special member functions will go here!
  */
+// User(name=Alice, friends=[Bob, Charlie])
+std::ostream& operator<<(std::ostream& oss, const User& user) {
+     oss << "User(name=" << user._name << ", friends=[";
+     for (size_t i = 0; i < user._size; ++i) {
+         oss << user._friends[i];
+         if (i < user._size - 1) {
+             oss << ", ";
+         }
+     }
+     oss << "])";
+     return oss;
+ }
+
+User::User(const User& User) {
+    _name = User._name;
+    _size = User._size;
+    _capacity = User._capacity;
+    _friends = new std::string[_capacity];
+    for (size_t i = 0; i < _size; ++i) {
+        _friends[i] = User._friends[i];
+    }
+}
+User& User::operator=(const User& user) {
+    if (this == &user) {
+        return *this;
+    }
+    _name = user._name;
+    _size = user._size;
+    _capacity = user._capacity;
+    delete[] _friends;
+    _friends = new std::string[_capacity];
+    for (size_t i = 0; i < _size; ++i) {
+        _friends[i] = user._friends[i];
+    }
+    return *this;
+}
+
+User& User::operator+=(User& other) {
+    other.add_friend(this->_name);
+    add_friend(other._name);
+    return *this;
+}
+
+bool User::operator<(const User& user) const {
+    return this->_name < user._name;
+}
